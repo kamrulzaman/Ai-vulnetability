@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const findings = await apiGetFindings(scanId);
 
-  // সারাংশ
+  
   const counts = { critical:0, high:0, medium:0, low:0 };
   findings.forEach(f => counts[f.severity] = (counts[f.severity] || 0) + 1);
   const card = (label, n, cls) =>
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     card("Medium",   counts.medium,   "info") +
     card("Low",      counts.low,      "success");
 
-  // টেবিল
+  // table
   const sevCls = { critical:"danger", high:"warning", medium:"info", low:"success" };
   const tbody = document.getElementById("findingsTable");
   if (!findings.length) {
