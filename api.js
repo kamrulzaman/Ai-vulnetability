@@ -1,4 +1,4 @@
-// backend চালু হলে MOCK = false করুন
+// backend start MOCK = false
 const MOCK = true;
 const API_BASE = "http://localhost:8000/api/v1";
 
@@ -8,7 +8,7 @@ function authHeaders() {
            "Authorization": "Bearer " + (getToken() || "") };
 }
 
-/* ---------- Mock ডেটা ---------- */
+/* ---------- Mock data ---------- */
 const mockScans = [
   { id: 1, target_url: "https://demo.testfire.net", status: "completed",
     progress: 100, created_at: "2026-12-10 14:20" },
@@ -65,7 +65,7 @@ async function apiGetFindings(scanId) {
 /* ---------- WebSocket (real mode) ---------- */
 function connectScanWS(scanId, onMsg) {
   if (MOCK) {
-    // নকল প্রগ্রেস সিমুলেশন
+    // duplicate progeress 
     let p = 0;
     const steps = ["Domain release...", "Finding sub domain...",
       "Endpoint crolling...", "AI triage running...",
